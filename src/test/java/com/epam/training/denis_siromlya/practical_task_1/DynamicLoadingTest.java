@@ -28,20 +28,25 @@ class DynamicLoadingTest {
         if (headless) {
             options.addArguments("--headless=new", "--disable-gpu", "--no-sandbox");
         }
+
+        //
         driver = new ChromeDriver(options);
         if (headless) {
             driver.manage().window().setSize(new Dimension(1920, 1080));
         } else {
             driver.manage().window().maximize();
         }
+
         driver.get(PAGE_URL);
 
         driver.findElement(By.cssSelector("#start button")).click();
 
         WebDriverWait wait = new WebDriverWait(driver, TIMEOUT);
+
         wait.until(ExpectedConditions.invisibilityOfElementLocated(By.id("loading")));
+
         String actualText = wait.until(
-                ExpectedConditions.visibilityOfElementLocated(By.cssSelector("#finish h4")))
+                        ExpectedConditions.visibilityOfElementLocated(By.cssSelector("#finish h4")))
                 .getText();
 
         assertEquals("Hello World!", actualText);
