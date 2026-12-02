@@ -23,19 +23,9 @@ class DynamicLoadingTest {
 
     @Test
     void shouldDisplayHelloWorldAfterLoadingFinishes() {
-        ChromeOptions options = new ChromeOptions();
-        boolean headless = Boolean.getBoolean("headless");
-        if (headless) {
-            options.addArguments("--headless=new", "--disable-gpu", "--no-sandbox");
-        }
-
-        //
-        driver = new ChromeDriver(options);
-        if (headless) {
-            driver.manage().window().setSize(new Dimension(1920, 1080));
-        } else {
-            driver.manage().window().maximize();
-        }
+        driver = new ChromeDriver();
+           // driver.manage().window().setSize(new Dimension(1920, 1080));
+        driver.manage().window().maximize();
 
         driver.get(PAGE_URL);
 

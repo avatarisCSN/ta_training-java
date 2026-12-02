@@ -163,7 +163,7 @@ public class EpamTestCase {
         String apiUrl = "https://careers.epam.com/api/jobs/v2/search/" +
                 "careers-i18n?facets=vacancy_type%3Dremote" +
                 "&from=0&lang=en&q=java&size=10" +
-                "&sortBy=hot%3Brelocation%3Dasc&websiteLocale=en-us";
+                "&sortBy=id%3Brelocation%3Dasc&websiteLocale=en-us";
 
         HttpClient client = HttpClient.newHttpClient();
 
@@ -205,7 +205,6 @@ public class EpamTestCase {
 
         return jobs;
     }
-
     private Job sortAndCompareJobs(List<Job> jobs) {
 
         System.out.println("\n========== BEFORE SORT ==========");
