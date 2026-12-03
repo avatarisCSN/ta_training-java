@@ -16,9 +16,9 @@ public class Base {
     }
 
 
-//    protected void setDown() {
-//        if (driver != null) {
-//            driver.quit();
-//        }
-//    }
+    protected void setDown() {
+        if (driver != null) {
+            driver.quit();
+        }
+    }
 }
