@@ -42,10 +42,10 @@ public class Base {
         driver = new ChromeDriver(options);
     }
 
-//    @AfterEach
-//    protected void setDown() {
-//        if (driver != null) {
-//            driver.quit();
-//        }
-//    }
+    @AfterEach
+    protected void setDown() {
+        if (driver != null) {
+            driver.quit();
+        }
+    }
 }
