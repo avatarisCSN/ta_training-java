@@ -63,7 +63,8 @@ public class InsightsPage {
 
     }
     public ArticlePage openActiveArticle() {
-        wait.until(ExpectedConditions.elementToBeClickable(readMoreButton)).click();
+        wait.until(ExpectedConditions.elementToBeClickable(readMoreButton))
+                .click();
         return new ArticlePage(driver);
     }
 }

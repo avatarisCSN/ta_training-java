@@ -61,8 +61,7 @@ public class JobsPage {
             )).sendKeys("All", Keys.ENTER);
 
             wait.until(ExpectedConditions.textToBePresentInElement(
-                    selectedCountry,
-                    "All available countries"
+                    selectedCountry, "All available countries"
             ));
         }
 
@@ -81,9 +80,7 @@ public class JobsPage {
     }
 
     public JobsPage enterSearchKeyword(String keyword) {
-        wait.until(ExpectedConditions.elementToBeClickable(
-                searchInput
-        ));
+        wait.until(ExpectedConditions.elementToBeClickable(searchInput));
 
         searchInput.clear();
         searchInput.sendKeys(keyword);
@@ -92,9 +89,8 @@ public class JobsPage {
     }
 
     public JobsPage submitSearch() {
-        wait.until(ExpectedConditions.elementToBeClickable(
-                submitSearchButton
-        )).click();
+        wait.until(ExpectedConditions.elementToBeClickable(submitSearchButton))
+                .click();
 
         return this;
     }
@@ -104,8 +100,10 @@ public class JobsPage {
 
         WebElement lastJob = jobCards.get(jobCards.size() - 1);
         WebElement jobLink = lastJob.findElement(JOB_LINK);
+
         String jobName = jobLink.getAttribute(jobAttributeName);
-        wait.until(ExpectedConditions.elementToBeClickable(jobLink)).click();
+        wait.until(ExpectedConditions.elementToBeClickable(jobLink))
+                .click();
 
         return new JobDetailsPage(driver, jobName);
     }

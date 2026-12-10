@@ -3,6 +3,7 @@ package com.epam.training.denis_siromlya.practical_task_4.driver;
 
 import com.epam.training.denis_siromlya.practical_task_4.utils.ConfigurationManager;
 import com.epam.training.denis_siromlya.practical_task_4.utils.DownloadManager;
+import com.epam.training.denis_siromlya.practical_task_4.utils.LoggerFactory;
 import org.openqa.selenium.Dimension;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
@@ -12,8 +13,10 @@ import org.openqa.selenium.firefox.FirefoxOptions;
 
 import java.time.Duration;
 import java.util.Locale;
+import org.apache.logging.log4j.Logger;
 
 public final class BrowserFactory {
+    private static final Logger log = LoggerFactory.getLogger(BrowserFactory.class);
 
     private BrowserFactory() {
     }
@@ -24,10 +27,8 @@ public final class BrowserFactory {
                 .toLowerCase(Locale.ROOT);
 
         boolean headless = ConfigurationManager.getBoolean("headless");
+        log.info("Creating browser: {}", browser);
 
-        // паралельный запуск тестов через хмл
-        // отступы настроить
-        // default chrome
         WebDriver driver = switch (browser) {
             case "chrome" -> createChromeDriver(headless);
             case "firefox" -> createFirefoxDriver(headless);
@@ -36,6 +37,7 @@ public final class BrowserFactory {
                             + ". Supported browsers: chrome, firefox"
             );
         };
+        log.info("Browser created successfully");
 
         driver.manage().timeouts().pageLoadTimeout(
                 Duration.ofSeconds(ConfigurationManager.getInt("page-load-timeout")));
@@ -49,6 +51,7 @@ public final class BrowserFactory {
     }
 
     private static WebDriver createChromeDriver(boolean headless) {
+        log.info("Starting Chrome");
         ChromeOptions options = new ChromeOptions();
 
         if (headless) {
@@ -65,6 +68,7 @@ public final class BrowserFactory {
     }
 
     private static WebDriver createFirefoxDriver(boolean headless) {
+        log.info("Starting Firefox");
         FirefoxOptions options = new FirefoxOptions();
 
         if (headless) {

@@ -1,0 +1,6 @@
+plugins:
+  classic:
+    options:
+      reportName: Selenium Automation Report
+      singleFile: false
+      reportLanguage: en
